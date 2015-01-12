@@ -17,3 +17,18 @@ Components
 * Rest-API
 * optional Websockets
 * easy testing (headless and Browser-Tests)
+* login/session handling
+* models with validation
+
+Libs that may are interesting
+=============================
+
+* express
+* leveldb
+* browserify
+* mocha/expect
+* mithril-node-render
+* mithril-query
+* lodash
+* translate.js
+* validator
