@@ -1,6 +1,10 @@
 ## Routing
 
-The routing can be defined in one of two ways - by using a naming convention as follows:
+The routing can be defined in one of two ways
+
+### Route by convention
+
+You can use a naming convention as follows:
 
 |Action 		|Method 		|URL 						|Description|
 |---------------|---------------|---------------------------|-----------|
@@ -11,7 +15,27 @@ The routing can be defined in one of two ways - by using a naming convention as 
 |create 		|POST 		|[controller] 				|Creates a new item|
 |update 		|POST 		|[controller]/[id] 			|Updates an item|
 
-Or through the `/cfg/routes.json` config file:
+**Example:**
+
+Say you have a mvc file named "user.js", and you define an action like so:
+
+```javascript
+module.exports.index = {...
+```
+Miso will automatically map a "GET" to "/users".  
+
+**Example:**
+
+Say you have a mvc file named "user.js", and you define an action like so:
+
+```javascript
+module.exports.edit = {...
+```
+Miso will automatically map a "GET" to "/user/:user_id", so that users are access via a route such as "/user/27" for use with ID of 27. *Note:* You can get the user_id using a miso utility: `var userId = miso.getParam('user_id', params);`.
+
+### Route by configuration
+
+By using `/cfg/routes.json` config file:
 
 ```javascript
 {
@@ -21,12 +45,12 @@ Or through the `/cfg/routes.json` config file:
 
 Where:
 
-* Pattern - the [route pattern](#routing-pattern) we want, including any parameters
-* Method - one of 'GET', 'POST', 'PUT', 'DELETE'
-* Route name - name of your route file from /mvc
-* Action - name of the action to call on your route file from /mvc
+* **Pattern** - the [route pattern](#routing-pattern) we want, including any parameters
+* **Method** - one of 'GET', 'POST', 'PUT', 'DELETE'
+* **Route** name - name of your route file from /mvc
+* **Action** - name of the action to call on your route file from /mvc
 
-Example:
+**Example:**
 
 ```javascript
 {
@@ -34,9 +58,24 @@ Example:
 }
 ``` 
 
-This will map `home.index` to the root of the URL
+This will map a "GET" to the root of the URL for the `index` action in `home.js`
 
-_Note:_ The routing config will override any automatic defined routes, so if you need multiple routes to point to the same action,
+**Note:** The routing config will override any automatically defined routes, so if you need multiple routes to point to the same action, you must manually define them. For example, if you have a mvc file named "term.js", and you define an action like so:
+
+```javascript
+module.exports.index = {...
+```
+
+Miso will automatically map a "GET" to "/terms". Now, if you want to map it also to "/AGB", you will need to add two entries in the routes config:
+
+```javascript
+{
+	"/terms": { "method": "get", "name": "terms", "action": "index" },
+	"/AGB": { "method": "get", "name": "terms", "action": "index" }
+}
+``` 
+
+This is because Miso assumes that if you override the defaulted routes, you actually want to replace them, not just override them. *Note:* this is correct behaviour, as it minority case is when you want more than one route pointing to the same action.
 
 ### Routing patterns
 
