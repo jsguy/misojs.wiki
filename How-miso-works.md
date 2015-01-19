@@ -15,13 +15,18 @@ Or through the `/cfg/routes.json` config file:
 
 ```javascript
 {
-	"[Path]": { "method": "[Method]", "name": "[Route name]", "action": "[action]" }
+	"[Pattern]": { "method": "[Method]", "name": "[Route name]", "action": "[Action]" }
 }
 ``` 
 
 Where:
 
-* _Path_ is the URI path we want, including any parameters
+* Pattern - the [route pattern](#routing-pattern) we want, including any parameters
+* Method - one of 'GET', 'POST', 'PUT', 'DELETE'
+* Route name - name of your route file from /mvc
+* Action - name of the action to call on your route file from /mvc
+
+Example:
 
 ```javascript
 {
@@ -29,4 +34,18 @@ Where:
 }
 ``` 
 
-Routing patters
+This will map `home.index` to the root of the URL
+
+_Note:_ The routing config will override any automatic defined routes, so if you need multiple routes to point to the same action,
+
+### Routing patterns
+
+|Type			| Example|
+|---------------|---------|
+|Path 			| "/abcd" - match paths starting with /abcd|
+|Path Pattern	| "/abc?d" - match paths starting with /abcd and /abd|
+|Path Pattern	| "/ab+cd" - match paths starting with /abcd, /abbcd, /abbbbbcd and so on|
+|Path Pattern	| "/ab*cd" - match paths starting with /abcd, /abxcd, /abFOOcd, /abbArcd and so on|
+|Path Pattern	| "/a(bc)?d" - will match paths starting with /ad and /abcd|
+|Regular Expression| /\/abc\|\/xyz/ - will match paths starting with /abc and /xyz|
+|Array			| ["/abcd", "/xyza", /\/lmn\|\/pqr/] - match paths starting with /abcd, /xyza, /lmn, and /pqr|
