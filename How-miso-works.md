@@ -15,7 +15,7 @@ You can use a naming convention as follows:
 |create 		|POST 		|[controller] 				|Creates a new item|
 |update 		|POST 		|[controller]/[id] 			|Updates an item|
 
-**Example:**
+**Example**
 
 Say you have a mvc file named "user.js", and you define an action like so:
 
@@ -24,7 +24,7 @@ module.exports.index = {...
 ```
 Miso will automatically map a "GET" to "/users".  
 
-**Example:**
+**Example**
 
 Say you have a mvc file named "user.js", and you define an action like so:
 
@@ -50,7 +50,7 @@ Where:
 * **Route** name - name of your route file from /mvc
 * **Action** - name of the action to call on your route file from /mvc
 
-**Example:**
+**Example**
 
 ```javascript
 {
@@ -62,11 +62,15 @@ This will map a "GET" to the root of the URL for the `index` action in `home.js`
 
 **Note:** The routing config will override any automatically defined routes, so if you need multiple routes to point to the same action, you must manually define them. For example, if you have a mvc file named "term.js", and you define an action like so:
 
+**Example**
+
 ```javascript
 module.exports.index = {...
 ```
 
 Miso will automatically map a "GET" to "/terms". Now, if you want to map it also to "/AGB", you will need to add two entries in the routes config:
+
+**Example**
 
 ```javascript
 {
