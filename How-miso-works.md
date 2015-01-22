@@ -45,7 +45,7 @@ By using `/cfg/routes.json` config file:
 
 Where:
 
-* **Pattern** - the [route pattern](#routing-pattern) we want, including any parameters
+* **Pattern** - the [route pattern](#routing-patterns) we want, including any parameters
 * **Method** - one of 'GET', 'POST', 'PUT', 'DELETE'
 * **Route** name - name of your route file from /mvc
 * **Action** - name of the action to call on your route file from /mvc
