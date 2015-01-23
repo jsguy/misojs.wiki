@@ -1,3 +1,40 @@
+## Models, views, controllers
+
+When creating a route, you must assign a controller and a view to it - this is achieved by creating a file in the `/mvc` directory - by convention, you should name it as per the path you want, (see the [routing section](#routing) for details).
+
+Here is a minimal example using the sugartags, and getting a parameter:
+
+```javascript
+var m = require('mithril'),
+	miso = require('../server/miso.util.js'),
+	sugartags = require('../server/mithril.sugartags.node.js')(m);
+
+module.exports.index = {
+	controller: function(params) {
+		this.who = miso.getParam('who', params, 'world');
+		return this;
+	},
+	view: function(ctrl){
+		with(sugartags) {
+			return DIV('Hello ' + ctrl.who);
+		}
+	}
+};
+```
+
+Save this into a file `/mvc/hello.js`, and open http://localhost/hellos, this will show "Hello world". Note the 's' on the end - this is due to how the [route by convention](#route-by-convention) works.
+
+Now open `/cfg/routes.json`, and add the following routes:
+
+```javascript
+	"/hello": { "method": "get", "name": "hello", "action": "index" },
+	"/hello/:who": { "method": "get", "name": "hello", "action": "index" }
+```
+
+Save the file, and go back to the browser, and you'll see an error! This is because we have now overridden the automatic route. Open http://localhost/hello, and you'll see our action. Now open http://localhost/hello/miso, and you'll see it getting the first parameter
+
+
+
 ## Routing
 
 The routing can be defined in one of two ways
