@@ -31,7 +31,7 @@ Now open `/cfg/routes.json`, and add the following routes:
 	"/hello/:who": { "method": "get", "name": "hello", "action": "index" }
 ```
 
-Save the file, and go back to the browser, and you'll see an error! This is because we have now overridden the automatic route. Open http://localhost/hello, and you'll see our action. Now open http://localhost/hello/miso, and you'll see it getting the first parameter
+Save the file, and go back to the browser, and you'll see an error! This is because we have now overridden the automatic route. Open http://localhost/hello, and you'll see our action. Now open http://localhost/hello/YOURNAME, and you'll see it getting the first parameter, and greeting you!
 
 
 
