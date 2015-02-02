@@ -45,7 +45,6 @@ You can use a naming convention as follows:
 |---------------|---------------|---------------------------|-----------|
 |index 		|GET 		|[controller] + 's'			|List the items|
 |edit 		|GET 		|[controller]/[id]			|Display a form to edit the item|
-|delete 		|POST 		|[controller]/[id]/delete 	|Deletes an item|
 |new 		|GET 		|[controller] + 's' + '/new' 			|Display a form to add a new item|
 
 **Example**
