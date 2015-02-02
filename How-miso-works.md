@@ -33,8 +33,6 @@ Now open `/cfg/routes.json`, and add the following routes:
 
 Save the file, and go back to the browser, and you'll see an error! This is because we have now overridden the automatic route. Open http://localhost/hello, and you'll see our action. Now open http://localhost/hello/YOURNAME, and you'll see it getting the first parameter, and greeting you!
 
-
-
 ## Routing
 
 The routing can be defined in one of two ways
@@ -48,9 +46,7 @@ You can use a naming convention as follows:
 |index 		|GET 		|[controller] + 's'			|List the items|
 |edit 		|GET 		|[controller]/[id]			|Display a form to edit the item|
 |delete 		|POST 		|[controller]/[id]/delete 	|Deletes an item|
-|new 		|GET 		|[controller]/new 			|Display a form to add a new item|
-|create 		|POST 		|[controller] 				|Creates a new item|
-|update 		|POST 		|[controller]/[id] 			|Updates an item|
+|new 		|GET 		|[controller] + 's' + '/new' 			|Display a form to add a new item|
 
 **Example**
 
@@ -129,3 +125,13 @@ This is because Miso assumes that if you override the defaulted routes, you actu
 |Path Pattern	| "/a(bc)?d" - will match paths starting with /ad and /abcd|
 |Regular Expression| /\/abc\|\/xyz/ - will match paths starting with /abc and /xyz|
 |Array			| ["/abcd", "/xyza", /\/lmn\|\/pqr/] - match paths starting with /abcd, /xyza, /lmn, and /pqr|
+
+### Links
+
+When you create links, in order to get the app to work as an SPA, you must pass in m.route as a config, so that the history will be updated correctly, for example:
+
+```javascript
+A({href:"/users/new", config: m.route}, "Add new user")
+```
+
+This will correctly work as a SPA. If you leave out `config: m.route`, the app will still work, but the page will reload every time the link is followed.
