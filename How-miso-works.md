@@ -47,18 +47,14 @@ You can use a naming convention as follows:
 |edit 		|GET 		|[controller]/[id]			|Display a form to edit the item|
 |new 		|GET 		|[controller] + 's' + '/new' 			|Display a form to add a new item|
 
-**Example**
-
 Say you have a mvc file named "user.js", and you define an action like so:
 
 ```javascript
 module.exports.index = {...
 ```
+
 Miso will automatically map a "GET" to "/users".  
-
-**Example**
-
-Say you have a mvc file named "user.js", and you define an action like so:
+Now say you have a mvc file named "user.js", and you define an action like so:
 
 ```javascript
 module.exports.edit = {...
@@ -94,15 +90,11 @@ This will map a "GET" to the root of the URL for the `index` action in `home.js`
 
 **Note:** The routing config will override any automatically defined routes, so if you need multiple routes to point to the same action, you must manually define them. For example, if you have a mvc file named "term.js", and you define an action like so:
 
-**Example**
-
 ```javascript
 module.exports.index = {...
 ```
 
 Miso will automatically map a "GET" to "/terms". Now, if you want to map it also to "/AGB", you will need to add two entries in the routes config:
-
-**Example**
 
 ```javascript
 {
@@ -134,3 +126,80 @@ A({href:"/users/new", config: m.route}, "Add new user")
 ```
 
 This will correctly work as a SPA. If you leave out `config: m.route`, the app will still work, but the page will reload every time the link is followed.
+
+* Lightweight footprint
+* Full-stack isomorphic framework
+* SPA that renders the initial page server side
+* Data models with isomorphic validation
+* Auto-reload browser on changes
+
+## Data models
+
+Data models are progressively enhanced mithril models - you simply create your model as usual, then add validation and type information as it becomes pertinent.
+For example, say you have a model like so:
+
+```javascript
+var userModel = function(data){
+	this.name = m.p(data.name||"");
+	this.email = m.p(data.email||"");
+	this.id = m.p(data._id||"");
+	return this;
+}
+
+```
+
+In order to make it validatable, add the validator module:
+
+```javascript
+var validate = require('validator.modelbinder');
+```
+
+Then add a `isValid` validation method to your model, with any declarations based on [node validator](https://github.com/chriso/validator.js#validators):
+
+```javascript
+var userModel = function(data){
+	this.name = m.p(data.name||"");
+	this.email = m.p(data.email||"");
+	this.id = m.p(data._id||"");
+
+	//	Validate the model		
+	this.isValid = validate.bind(this, {
+		name: {
+			isRequired: "You must enter a name"
+		},
+		email: {
+			isRequired: "You must enter an email address",
+			isEmail: "Must be a valid email address"
+		}
+	});
+
+	return this;
+};
+```
+
+This creates a method that the miso database adaptor can use to validate your model.
+You get full access to the validation info as well, so you can show an error message near your field, for example:
+
+```javascript
+user.isValid('email')
+```
+
+Will return `true` if the `email` property of your user model is valid, or a list of errors messages if it is invalid:
+
+```javascript
+["You must enter an email address", "Must be a valid email address"]
+```
+
+So you can for example add a class name to a div surrounding your field like so:
+
+```javascript
+DIV({class: (ctrl.user.isValid('email') == true? "valid": "invalid")}, [...
+```
+
+And show a the error messages like so:
+
+```javascript
+SPAN(ctrl.user.isValid('email') == true? "": ctrl.user.isValid('email').join(", "))
+```
+
+TODO: Add progressive type enhancement
