@@ -1,5 +1,11 @@
 Welcome to the misojs wiki!
 
+Getting started
+===============
+
+See the [install guide](https://github.com/jsguy/misojs#install).
+Read [how miso works](../How-miso-works), and check out [the patterns](../Patterns), then create something cool!
+
 Primary goals
 =============
 
@@ -24,18 +30,21 @@ Components
 Useful libs
 ===========
 
-here are some libraries we are considering using, (in no particular order):
+Here are some libraries we are considering using, (in no particular order):
+
+* leveldb
+* mithril-query
+* translate.js
+* i18next
+
+And some that we're already using:
 
 * express
-* leveldb
 * browserify
 * mocha/expect
 * mithril-node-render
-* mithril-query
 * mithril-sugartags
 * mithril-bindings
 * mithril-animate
 * lodash
-* translate.js
-* i18next
 * validator
