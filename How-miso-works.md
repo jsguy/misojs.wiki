@@ -196,7 +196,7 @@ So you can for example add a class name to a div surrounding your field like so:
 DIV({class: (ctrl.user.isValid('email') == true? "valid": "invalid")}, [...
 ```
 
-And show a the error messages like so:
+And show the error messages like so:
 
 ```javascript
 SPAN(ctrl.user.isValid('email') == true? "": ctrl.user.isValid('email').join(", "))
