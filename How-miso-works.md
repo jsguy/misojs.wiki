@@ -59,7 +59,7 @@ Now say you have a mvc file named "user.js", and you define an action like so:
 ```javascript
 module.exports.edit = {...
 ```
-Miso will automatically map a "GET" to "/user/:user_id", so that users are access via a route such as "/user/27" for use with ID of 27. *Note:* You can get the user_id using a miso utility: `var userId = miso.getParam('user_id', params);`.
+Miso will automatically map a "GET" to "/user/:user_id", so that users can access via a route such as "/user/27" for use with ID of 27. *Note:* You can get the user_id using a miso utility: `var userId = miso.getParam('user_id', params);`.
 
 ### Route by configuration
 
