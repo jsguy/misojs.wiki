@@ -114,8 +114,8 @@ This is because Miso assumes that if you override the defaulted routes, you actu
 |Path Pattern	| "/ab+cd" - match paths starting with /abcd, /abbcd, /abbbbbcd and so on|
 |Path Pattern	| "/ab*cd" - match paths starting with /abcd, /abxcd, /abFOOcd, /abbArcd and so on|
 |Path Pattern	| "/a(bc)?d" - will match paths starting with /ad and /abcd|
-|Regular Expression| /\/abc\|\/xyz/ - will match paths starting with /abc and /xyz|
-|Array			| ["/abcd", "/xyza", /\/lmn\|\/pqr/] - match paths starting with /abcd, /xyza, /lmn, and /pqr|
+|Regular Expression| /\/abc&#124;\/xyz/ - will match paths starting with /abc and /xyz|
+|Array			| ["/abcd", "/xyza", /\/lmn&#124;\/pqr/] - match paths starting with /abcd, /xyza, /lmn, and /pqr|
 
 ### Links
 
