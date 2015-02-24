@@ -93,10 +93,9 @@ view: function(ctrl) {
 		return DIV("Hello " + ctrl.model.who());
 	}
 }
-};
 ```
 
-The view uses `sugartags` to render the DIV tag - this is strictly not required, but I find that people tend to understand the sugartags syntax better than pure mithril, as it looks a little more like HTML.
+The view uses `sugartags` to render the DIV tag - this is strictly not required, but I find that people tend to understand the sugartags syntax better than pure mithril, as it looks a little more like HTML, though of course you could use standard mithril syntax if you prefer.
 
 You now have a complete hello world app!
 
@@ -113,7 +112,7 @@ miso run
 ```
 
 In `/mvc` you'll see a file `todo.js`, open it.
-We will now look at some of the features in the todo app. The first thing you'll notice is that it has the same structure as the hello world app - except we are exporting to `index` instead of `edit`. This is because this app is using the [single url pattern](https://github.com/jsguy/misojs/wiki/Patterns#single-url-mvc), which means it handles all actions autonomously, plus looks a lot like a normal mithril app.
+We will now look at some of the new features introduced in the todo app. The first thing you'll notice is that it has the same structure as the hello world app - except we are exporting to `index` instead of `edit`. This is because this app is using the [single url pattern](https://github.com/jsguy/misojs/wiki/Patterns#single-url-mvc), which means it handles all actions autonomously, plus looks a lot like a normal mithril app.
 
 ```javascript
 bindings = require('../server/mithril.bindings.node.js')(m),
