@@ -75,7 +75,7 @@ var edit = module.exports.edit = {
 	},
 ```
 
-By placing our `mvc` object on `module.exports.edit`, automatic routing is applied by miso - you can read more about [how the automatic routing works here](https://github.com/jsguy/misojs/wiki/How-miso-works#route-by-convention). Placing out models on the `models` attribute of the object ensures that miso can figure out what your models are, and will create a persistence API automatically for you when the server starts up, so that you can save your models into the database.
+By placing our `mvc` object on `module.exports.edit`, automatic routing is applied by miso - you can read more about [how the automatic routing works here](https://github.com/jsguy/misojs/wiki/How-miso-works#route-by-convention). Placing our `hello` model on the `models` attribute of the object ensures that miso can figure out what your models are, and will create a persistence API automatically for you when the server starts up, so that you can save your models into the database.
 
 ```javascript
 controller: function(params) {
