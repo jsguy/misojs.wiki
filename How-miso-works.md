@@ -202,10 +202,35 @@ And show the error messages like so:
 SPAN(ctrl.user.isValid('email') == true? "": ctrl.user.isValid('email').join(", "))
 ```
 
-
 ## Client vs server code
 
 In miso, you include files using the standard nodejs `require` function. When you need to do something that works differently in the browser than the server, there are a few ways you can achieve it:
 
 * The recommended way is to create and require a file in the `server/` directory, and then create the same file in the `client/` directory, and miso will automatically load that file for you on the client side.
 * If this is not to your liking, another option is to use `miso.util` - you can use `miso.util.isServer()` to test if you're on the server or not, though it is better practice to use the server/client directory method.
+
+## Requiring files
+
+When requiring files, be sure to do so in a static manner so that browserify is able to compile the client side script. Always use:
+
+```javascript
+var miso = require('../server/miso.util.js');
+```
+
+NEVER DO ANY OF THESE:
+
+```javascript
+//  DON'T DO THIS!
+var miso = new require('../server/miso.util.js');
+```
+
+This will create an object, which means [browserify cannot resolve it statically](https://github.com/substack/node-browserify/issues/824), and will ignore it.
+
+```javascript
+//  DON'T DO THIS!
+var thing = 'miso';
+var miso = require('../server/'+thing+'.util.js');
+```
+
+This will create an expression, which means [browserify cannot resolve it statically](https://github.com/substack/node-browserify/issues/824), and will ignore it.
+
