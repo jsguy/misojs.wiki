@@ -1,5 +1,3 @@
-# Getting started
-
 This guide will take you through making your first miso app, it is assumed that you know the basics of how to use nodejs and mithril.
 
 ## Installation
