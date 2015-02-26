@@ -202,6 +202,52 @@ And show the error messages like so:
 SPAN(ctrl.user.isValid('email') == true? "": ctrl.user.isValid('email').join(", "))
 ```
 
+## Database adaptor, api and model interaction
+
+Miso uses the model definitions that you declare in your `mvc` file to build up a set of models that the API can use, the model definitions work like this:
+
+* On the models attribute of the mvc, we  define a standard mithril data model, (ie: a javascript object where properties can be either standard javascript data types, or a function that works as a getter/setter, eg: `m.prop`)
+* On server startup, miso reads this and creates a cache of the model objects, including the name space of the model, eg: "hello.edit.hello"
+* Models can optionally include data validation information, and the database adaptor will get access to this.
+
+Assuming we have a model in the hello.models object like so:
+
+```javascript
+hello: function(data){
+    this.who = m.prop(data.who);
+	this.isValid = validate.bind(this, {
+		who: {
+			isRequired: "You must know who you are talking to"
+		}
+	});
+}
+```
+
+The API works like this:
+
+* We create an endpoint at `/api` where each we load whatever adaptor is configured in `/cfg/server.json`, and expose each method. For example `/api/save` is available for the default `flatfiledb` adaptor.
+* Next we create a set of API files - one for client, (/system/api.client.js), and one for server (/system/api.server.js) - each have the same methods, but do vastly different things:
+ * api.client.js is a thin wrapper that uses mithril's m.request to create an ajax request to the server API, it simply passes messages back and forth (in JSON RPC 2.0 format).
+ * api.server.js calls the database adaptor methods, which in turn handles models and validation so for example when a request is made and a `type` and `model` is included, we can re-construct the data model based on this info, for example you might send: {type: 'hello.edit.hello', model: {who: 'Dave'}}, this can then be cast back into a model that we can call the `isValid` method on.
+
+__Now, the important bit:__ The reason for all this functionality is that mithril internally delays rendering to the DOM whilst a request is going on, so we need to handle this within miso - in order to be able to render things on the server - so we have a binding system that delays rendering whilst an async request is still being executed. That means mithril-like code like this:
+
+```javascript
+controller: function(){
+	var ctrl = this;
+	api.find({type: 'hello.index.hello'}).then(function(data) {
+		var list = Object.keys(data.result).map(function(key) {
+			var myHello = data.result[key];
+			return new self.models.hello(myHello);
+		});
+		ctrl.model = new ctrl.vm.todoList(list);
+	});
+	return ctrl;
+}
+```
+Will still work. Note: the magic here is that there is absolutely nothing in the code above that runs a callback to let mithril know the data is ready - this is a design feature of mithril to delay rendering automatically whilst an `m.request` is in progress, so we cater for this to have the ability to render the page server-side first, so that SEO works out of the box.
+
+
 ## Client vs server code
 
 In miso, you include files using the standard nodejs `require` function. When you need to do something that works differently in the browser than the server, there are a few ways you can achieve it:
@@ -233,4 +279,3 @@ var miso = require('../server/'+thing+'.util.js');
 ```
 
 This will create an expression, which means [browserify cannot resolve it statically](https://github.com/substack/node-browserify/issues/824), and will ignore it.
-
