@@ -1,5 +1,3 @@
-# !DRAFT! Creating a todo app
-
 In this article we will create a fully functional todo app, complete with details of how to use the database API and persisting/loading your data. We recommend you first read the [Getting started] article, and understand the miso fundamentals such as where to place models and how to creating a miso controller. Please do that first, it only takes 2 minutes.
 
 
