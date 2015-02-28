@@ -1,0 +1,3 @@
+In this article we will add data persistence functionality to our todo app from the [Creating a todo app](https://github.com/jsguy/misojs/wiki/Creating-a-todo-app) article. We recommend you first read that article.
+
+... more to come ...
