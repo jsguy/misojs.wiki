@@ -77,6 +77,9 @@ view: function(ctrl) {
 
 This will iterate on your newly created list of todo model objects and display the on screen. Your todo app should now look like this:
 
+### Half-way point
+
+
 ```javascript
 var m = require('mithril');
 
@@ -252,6 +255,8 @@ And this button below the H1:
 ```javascript
 BUTTON({ onclick: ctrl.archive }, "Archive"),
 ```
+
+### Completed todo app
 
 And you can now archive your todos. This completes the todo app functionally, your complete todo app should look like this:
 
