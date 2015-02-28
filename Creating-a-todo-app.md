@@ -116,17 +116,13 @@ Let us add some useful libraries, change the top section to:
 ```javascript
 var m = require('mithril'),
 	sugartags = require('mithril.sugartags')(m),
-	bindings = require('../server/mithril.bindings.node.js')(m),
-	miso = require('../server/miso.util.js'),
-	api = require('../system/api.server.js')(m, this);
+	bindings = require('../server/mithril.bindings.node.js')(m);
 ```
 
 This will include the following libraries:
 
 * [mithril.sugartags](https://github.com/jsguy/mithril.sugartags) - allows rendering HTML using tags that look a little more like HTML than standard mithril
 * [mithril.bindings](https://github.com/jsguy/mithril.bindings) Bi-directional data bindings for richer models
-* miso utilities - isomorphic abstraction for common tasks
-* api - the configured database adaptor
 
 Let us start with the sugar tags, update the view to read:
 
@@ -262,9 +258,7 @@ And you can now archive your todos. This completes the todo app functionally, yo
 ```javascript
 var m = require('mithril'),
 	sugartags = require('mithril.sugartags')(m),
-	bindings = require('../server/mithril.bindings.node.js')(m),
-	miso = require('../server/miso.util.js'),
-	api = require('../system/api.server.js')(m, this);
+	bindings = require('../server/mithril.bindings.node.js')(m);
 
 var self = module.exports.index = {
 	models: {
