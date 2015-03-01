@@ -41,7 +41,7 @@ Where the attributes are:
 | QUERY     | An object with attributes to filter the query results |
 | ID        | A unique ID for a record |
 
-Note: Every method returns a [mithril style promise](http://lhorie.github.io/mithril/mithril.deferred.html#differences-from-promises-a-), which means you must attach a `.then` callback function.
+Every method returns a [mithril style promise](http://lhorie.github.io/mithril/mithril.deferred.html#differences-from-promises-a-), which means you must attach a `.then` callback function.
 Be sure to check the methods for each adaptor, as each will vary, depending on the functionality.
 
 Now, let us add the capability to load our todos, add the following to the start of the controller, just after the `var ctrl = this`:
@@ -95,11 +95,12 @@ var self = module.exports.index = {
 		}
 	},
 	controller: function(params) {
-		var ctrl = this,
-			myTodos = [{text: "Learn miso"}, {text: "Build miso app"}];
+		var ctrl = this;
 
-		ctrl.list = Object.keys(myTodos).map(function(key) {
-			return new self.models.todo(myTodos[key]);
+		db.find({type: 'todo.index.todo'}).then(function(data) {
+			ctrl.list = Object.keys(data.result).map(function(key) {
+				return new self.models.todo(data.result[key]);
+			});
 		});
 
 		ctrl.addTodo = function(e){
