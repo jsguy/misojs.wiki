@@ -36,7 +36,7 @@ Where the attributes are:
 
 | Attribute | Use |
 |-----------|-----|
-| TYPE      | The namespace of the model, say you have todo.js, and the model is on `module.exports.index.modeules.todo`, the type would be "todo.index.todo" |
+| TYPE      | The namespace of the model, say you have todo.js, and the model is on `module.exports.index.modules.todo`, the type would be "todo.index.todo" |
 | MODEL     | This is an object representing the model - eg: a standard mithril model |
 | QUERY     | An object with attributes to filter the query results |
 | ID        | A unique ID for a record |
