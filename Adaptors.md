@@ -1,8 +1,28 @@
-The data adaptors in miso are a way to create a RESTful endpoint that you can interact with in an easy to use API.
+The data adaptors in miso are a way to create a RESTful endpoint that you can interact with via an easy to use API.
 
-## Extending an adaptor
+<blockquote>
+Note: you must enable your adaptor by adding it to the "adaptor" attribute in the `/cfg/server.development.json` file, or whatever environment you are using.
+</blockquote>
 
-If you want to add your own methods to an endpoint, you can simply extend one of the existing endpoints, for example, to extend the `flatfiledb` API, create a new directory and file in `/modules/adaptor/adapt/adapt.adaptor.js`:
+## How does an adaptor work?
+
+The adaptors in miso do a number of things:
+
+* Allow database access via a thin wrapper, for example to access mongodb, we wrap the popular [mongoose npm](https://www.npmjs.com/package/mongoose) ODM package
+* Waits till mithril is ready - mithril has a unique feature ensures the view doesn't render till data has been retrieved - the adaptor makes sure we adhere to this
+* Adaptors can work as a proxy, so if you want to access a 3rd party service, an adaptor is a good way to do that - you can then also build in caching, or any other features you may wish to add.
+* Adaptors can be restricted by permissions (coming soon) 
+
+## How should you use adaptors
+
+There are numerous scenarios where you might want to use an adaptor:
+
+* For database access (miso comes with a bunch of database adaptors)
+* For calling 3rd party end-points - using an adaptor will allow you to create caching and setup permissions on the end-point
+ 
+## Extending an existing adaptor
+
+If you want to add your own methods to an adaptor, you can simply extend one of the existing adaptors, for example, to extend the `flatfiledb` API, create a new directory and file in `/modules/adaptor/adapt/adapt.adaptor.js`:
 
 ```javascript
 var db = require('../../../system/adaptor/flatfiledb/api.server.js');
@@ -68,3 +88,69 @@ var edit = module.exports.edit = {
 	}
 };
 ```
+
+## Creating custom adaptors
+
+You can add your own custom adaptors in the `/modules/adaptors` directory, they have the same format as the included adaptors, here is an example adaptor that calls the flickr API:
+
+```javascript
+//	endpoint adaptor to make http requests via flickr
+var request = require('request'),
+	miso = require('../../../server/miso.util.js'),
+	//	Parse out the unwanted parts of the json
+	//	typically this would be run on the client
+	//	we run this using "request" on  the server, so
+	//	no need for the jsonp callback
+	jsonParser = function(jsonpData){
+		var json, startPos, endPos;
+		try {
+			startPos = jsonpData.indexOf('({');
+			endPos = jsonpData.lastIndexOf('})');
+			json = jsonpData
+				.substring(startPos+1, endPos+1)
+				.split("\n").join("")
+				.split("\\'").join("'");
+
+			return JSON.parse(json);
+		} catch(ex) {
+			console.log("ERROR", ex);
+			return "{}";
+		}
+	};
+
+module.exports = function(utils){
+	return {
+		photos: function(cb, err, args){
+			args = args || {};
+			var url = "http://api.flickr.com/services/feeds/photos_public.gne?format=json";
+			//	Add parameters
+			url += miso.each(args, function(value, key){
+				return "&" + key + "=" + value;
+			});
+
+			request(url, function (error, response, body) {
+				if (!error && response.statusCode == 200) {
+					cb(jsonParser(body));
+				} else {
+					err(error);
+				}
+			});
+		}
+	};
+};
+```
+
+To use it in your mvc file, simply:
+
+```javascript
+flickr = require('../modules/adaptor/flickr/api.server.js')(m);
+```
+
+And then call it like so in your controller:
+
+```javascript
+flickr.photos({tags: "Sydney opera house", tagmode: "any"}).then(function(data){
+	ctrl.model.flickrData(data.result.items);
+});
+```
+
