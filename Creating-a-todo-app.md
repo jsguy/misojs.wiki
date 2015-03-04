@@ -143,7 +143,7 @@ view: function(ctrl) {
 
 So using sugartags allows us to write more concise views, that look more like natural HTML.
 
-Next let us add a [view mode](http://lhorie.github.io/mithril-blog/what-is-a-view-model.html) to the controller. A view model is simply a model that contains data about the view, and auxillary functionality, ie: data and other things that we don't want to persist. Add this to the controller:
+Next let us add a [view model](http://lhorie.github.io/mithril-blog/what-is-a-view-model.html) to the controller. A view model is simply a model that contains data about the view, and auxillary functionality, ie: data and other things that we don't want to persist. Add this to the controller:
 
 ```javascript
 ctrl.vm = {
