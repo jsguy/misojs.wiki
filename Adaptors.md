@@ -25,7 +25,7 @@ There are numerous scenarios where you might want to use an adaptor:
 If you want to add your own methods to an adaptor, you can simply extend one of the existing adaptors, for example, to extend the `flatfiledb` API, create a new directory and file in `/modules/adaptor/adapt/adapt.adaptor.js`:
 
 ```javascript
-var db = require('../../../system/adaptor/flatfiledb/api.server.js');
+var db = require('../../../system/adaptor/flatfiledb/flatfiledb.adaptor.js');
 
 module.exports = function(m){
 	var ad = db(m);
