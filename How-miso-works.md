@@ -127,11 +127,7 @@ A({href:"/users/new", config: m.route}, "Add new user")
 
 This will correctly work as a SPA. If you leave out `config: m.route`, the app will still work, but the page will reload every time the link is followed.
 
-* Lightweight footprint
-* Full-stack isomorphic framework
-* SPA that renders the initial page server side
-* Data models with isomorphic validation
-* Auto-reload browser on changes
+Note: if you are planning to manually route, ie: use `m.route`, be sure to use the name of the route, not a URL. Ie: if you have a route "/account", using `m.route("http://p1.io/account")` won't match, mithril is expecting `m.route("/account")` instead of the full URL.
 
 ## Data models
 
