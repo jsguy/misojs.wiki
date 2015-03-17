@@ -1,17 +1,17 @@
 In this article we will add data persistence functionality to our todo app from the [Creating a todo app](https://github.com/jsguy/misojs/wiki/Creating-a-todo-app) article. We recommend you first read that as we are going to use the app you made in this article, so if you don't already have one, grab a copy of it [from here](https://github.com/jsguy/misojs/wiki/Creating-a-todo-app#completed-todo-app), and save it in `/mvc/todo.js`.
 
-First add the `flatfiledb` adaptor to the `cfg/server.development.json` file:
+First add the `flatfiledb` api to the `cfg/server.development.json` file:
 
 ```javascript
-"adaptor": "flatfiledb"
+"api": "flatfiledb"
 ```
 
-This makes miso load the adaptor and expose it at the configured API url, default is "/api" + adaptor name, so for the flatfiledb it will be `/api/flatfiledb`. This is all abstracted away, so you do not need to worry about what the URL is when using the api - you simply call the method you want, and the miso adaptor takes care of the rest.
+This makes miso load the api and expose it at the configured API url, default is "/api" + api name, so for the flatfiledb it will be `/api/flatfiledb`. This is all abstracted away, so you do not need to worry about what the URL is when using the api - you simply call the method you want, and the miso api takes care of the rest.
 
 Now require the db api at the the top of the todo.js file:
 
 ```javascript
-db = require('../system/adaptor/flatfiledb/api.server.js')(m);
+db = require('../system/api/flatfiledb/api.server.js')(m);
 ```
 
 Next add the following in the `ctrl.addTodo` function underneath the line that reads `ctrl.vm.input("");`:
@@ -24,7 +24,7 @@ db.save({ type: 'todo.index.todo', model: newTodo } ).then(function(res){
 
 This will save the todo to the database when you click the "Add" button.
 
-Let us take a quick look at how the adaptor works - the way that you make requests to the adaptor depends entirely on which adaptor you are using, for example for the flatfiledb, we have:
+Let us take a quick look at how the api works - the way that you make requests to the api depends entirely on which api you are using, for example for the flatfiledb, we have:
 
 | Method | Action | Parameters |
 |--------|--------|------------|
@@ -42,7 +42,7 @@ Where the attributes are:
 | ID        | A unique ID for a record |
 
 Every method returns a [mithril style promise](http://lhorie.github.io/mithril/mithril.deferred.html#differences-from-promises-a-), which means you must attach a `.then` callback function.
-Be sure to check the methods for each adaptor, as each will vary, depending on the functionality.
+Be sure to check the methods for each api, as each will vary, depending on the functionality.
 
 Now, let us add the capability to load our todos, add the following to the start of the controller, just after the `var ctrl = this`:
 
@@ -83,7 +83,7 @@ You now have a complete todo app, your app should look like this:
 ```javascript
 var m = require('mithril'),
 	sugartags = require('mithril.sugartags')(m),
-	db = require('../system/adaptor/flatfiledb/api.server.js')(m);
+	db = require('../system/api/flatfiledb/api.server.js')(m);
 
 var self = module.exports.index = {
 	models: {
