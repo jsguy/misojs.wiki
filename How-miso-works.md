@@ -246,10 +246,10 @@ Will still work. Note: the magic here is that there is absolutely nothing in the
 
 ## Client vs server code
 
-In miso, you include files using the standard nodejs `require` function. When you need to do something that works differently in the browser than the server, there are a few ways you can achieve it:
+In miso, you include files using the standard nodejs `require` function. When you need to do something that works differently in the client than the server, there are a few ways you can achieve it:
 
-* The recommended way is to create and require a file in the `server/` directory, and then create the same file in the `client/` directory, and miso will automatically load that file for you on the client side.
-* If this is not to your liking, another option is to use `miso.util` - you can use `miso.util.isServer()` to test if you're on the server or not, though it is better practice to use the server/client directory method.
+* The recommended way is to create and require a file in the `modules/` directory, and then create the same file with a ".client" before the extension, and miso will automatically load that file for you on the client side instead. For example if you have `/modules/something.js`, if you create `/modules/something.client.js`, miso will automatically use that on the client.
+* Another option is to use `miso.util` - you can use `miso.util.isServer()` to test if you're on the server or not, though it is better practice to use the ".client" method mentioned above - only use `isServer` if you absolutely have no other option.
 
 ## Requiring files
 
