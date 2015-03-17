@@ -173,7 +173,7 @@ var userModel = function(data){
 };
 ```
 
-This creates a method that the miso database adaptor can use to validate your model.
+This creates a method that the miso database api can use to validate your model.
 You get full access to the validation info as well, so you can show an error message near your field, for example:
 
 ```javascript
@@ -198,13 +198,13 @@ And show the error messages like so:
 SPAN(ctrl.user.isValid('email') == true? "": ctrl.user.isValid('email').join(", "))
 ```
 
-## Database adaptor, api and model interaction
+## Database api and model interaction
 
 Miso uses the model definitions that you declare in your `mvc` file to build up a set of models that the API can use, the model definitions work like this:
 
 * On the models attribute of the mvc, we  define a standard mithril data model, (ie: a javascript object where properties can be either standard javascript data types, or a function that works as a getter/setter, eg: `m.prop`)
 * On server startup, miso reads this and creates a cache of the model objects, including the name space of the model, eg: "hello.edit.hello"
-* Models can optionally include data validation information, and the database adaptor will get access to this.
+* Models can optionally include data validation information, and the database api will get access to this.
 
 Assuming we have a model in the hello.models object like so:
 
@@ -221,10 +221,10 @@ hello: function(data){
 
 The API works like this:
 
-* We create an endpoint at `/api` where each we load whatever adaptor is configured in `/cfg/server.json`, and expose each method. For example `/api/save` is available for the default `flatfiledb` adaptor.
+* We create an endpoint at `/api` where each we load whatever api is configured in `/cfg/server.json`, and expose each method. For example `/api/save` is available for the default `flatfiledb` api.
 * Next we create a set of API files - one for client, (/system/api.client.js), and one for server (/system/api.server.js) - each have the same methods, but do vastly different things:
  * api.client.js is a thin wrapper that uses mithril's m.request to create an ajax request to the server API, it simply passes messages back and forth (in JSON RPC 2.0 format).
- * api.server.js calls the database adaptor methods, which in turn handles models and validation so for example when a request is made and a `type` and `model` is included, we can re-construct the data model based on this info, for example you might send: {type: 'hello.edit.hello', model: {who: 'Dave'}}, this can then be cast back into a model that we can call the `isValid` method on.
+ * api.server.js calls the database api methods, which in turn handles models and validation so for example when a request is made and a `type` and `model` is included, we can re-construct the data model based on this info, for example you might send: {type: 'hello.edit.hello', model: {who: 'Dave'}}, this can then be cast back into a model that we can call the `isValid` method on.
 
 __Now, the important bit:__ The reason for all this functionality is that mithril internally delays rendering to the DOM whilst a request is going on, so we need to handle this within miso - in order to be able to render things on the server - so we have a binding system that delays rendering whilst an async request is still being executed. That means mithril-like code like this:
 
