@@ -1,31 +1,31 @@
-The data adaptors in miso are a way to create a RESTful endpoint that you can interact with via an easy to use API.
+The data apis in miso are a way to create a RESTful endpoint that you can interact with via an easy to use API.
 
 <blockquote>
-Note: you must enable your adaptor by adding it to the "adaptor" attribute in the `/cfg/server.development.json` file, or whatever environment you are using.
+Note: you must enable your api by adding it to the "api" attribute in the `/cfg/server.development.json` file, or whatever environment you are using.
 </blockquote>
 
-## How does an adaptor work?
+## How does an api work?
 
-The adaptors in miso do a number of things:
+The apis in miso do a number of things:
 
 * Allow database access via a thin wrapper, for example to access mongodb, we wrap the popular [mongoose npm](https://www.npmjs.com/package/mongoose) ODM package
-* Waits till mithril is ready - mithril has a unique feature ensures the view doesn't render till data has been retrieved - the adaptor makes sure we adhere to this
-* Adaptors can work as a proxy, so if you want to access a 3rd party service, an adaptor is a good way to do that - you can then also build in caching, or any other features you may wish to add.
-* Adaptors can be restricted by permissions (coming soon) 
+* Waits till mithril is ready - mithril has a unique feature ensures the view doesn't render till data has been retrieved - the api makes sure we adhere to this
+* Apis can work as a proxy, so if you want to access a 3rd party service, an api is a good way to do that - you can then also build in caching, or any other features you may wish to add.
+* Apis can be restricted by permissions (coming soon) 
 
-## How should you use adaptors
+## How should you use apis
 
-There are numerous scenarios where you might want to use an adaptor:
+There are numerous scenarios where you might want to use an api:
 
-* For database access (miso comes with a bunch of database adaptors)
-* For calling 3rd party end-points - using an adaptor will allow you to create caching and setup permissions on the end-point
+* For database access (miso comes with a bunch of database apis)
+* For calling 3rd party end-points - using an api will allow you to create caching and setup permissions on the end-point
  
-## Extending an existing adaptor
+## Extending an existing api
 
-If you want to add your own methods to an adaptor, you can simply extend one of the existing adaptors, for example, to extend the `flatfiledb` API, create a new directory and file in `/modules/adaptor/adapt/adapt.adaptor.js`:
+If you want to add your own methods to an api, you can simply extend one of the existing apis, for example, to extend the `flatfiledb` API, create a new directory and file in `/modules/api/adapt/adapt.api.js`:
 
 ```javascript
-var db = require('../../../system/adaptor/flatfiledb/flatfiledb.adaptor.js');
+var db = require('../../../system/api/flatfiledb/flatfiledb.api.js');
 
 module.exports = function(m){
 	var ad = db(m);
@@ -36,19 +36,19 @@ module.exports = function(m){
 };
 ```
 
-Then add the adaptor to the `/cfg/server.development.json` file like so:
+Then add the api to the `/cfg/server.development.json` file like so:
 
 ```javascript
-"adaptor": "adapt"
+"api": "adapt"
 ```
 
-Then require the new adaptor file in your mvc file like so:
+Then require the new api file in your mvc file like so:
 
 ```javascript
-db = require('../modules/adaptor/adapt/api.server.js')(m);
+db = require('../modules/api/adapt/api.server.js')(m);
 ```
 
-You can now add an adaptor call in the controller like so:
+You can now add an api call in the controller like so:
 
 ```javascript
 db.hello({}).then(function(data){
@@ -62,7 +62,7 @@ The complete mvc example looks like so:
 var m = require('mithril'),
 	miso = require('../server/miso.util.js'),
 	sugartags = require('mithril.sugartags')(m),
-	db = require('../modules/adaptor/adapt/api.server.js')(m);
+	db = require('../modules/api/adapt/api.server.js')(m);
 
 var edit = module.exports.edit = {
 	models: {
@@ -89,12 +89,12 @@ var edit = module.exports.edit = {
 };
 ```
 
-## Creating custom adaptors
+## Creating custom apis
 
-You can add your own custom adaptors in the `/modules/adaptors` directory, they have the same format as the included adaptors, here is an example adaptor that calls the flickr API:
+You can add your own custom apis in the `/modules/apis` directory, they have the same format as the included apis, here is an example api that calls the flickr API:
 
 ```javascript
-//	endpoint adaptor to make http requests via flickr
+//	endpoint api to make http requests via flickr
 var request = require('request'),
 	miso = require('../../../server/miso.util.js'),
 	//	Parse out the unwanted parts of the json
@@ -143,7 +143,7 @@ module.exports = function(utils){
 To use it in your mvc file, simply:
 
 ```javascript
-flickr = require('../modules/adaptor/flickr/api.server.js')(m);
+flickr = require('../modules/api/flickr/api.server.js')(m);
 ```
 
 And then call it like so in your controller:
@@ -153,4 +153,3 @@ flickr.photos({tags: "Sydney opera house", tagmode: "any"}).then(function(data){
 	ctrl.model.flickrData(data.result.items);
 });
 ```
-
