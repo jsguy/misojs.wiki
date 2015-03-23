@@ -251,6 +251,62 @@ In miso, you include files using the standard nodejs `require` function. When yo
 * The recommended way is to create and require a file in the `modules/` directory, and then create the same file with a ".client" before the extension, and miso will automatically load that file for you on the client side instead. For example if you have `/modules/something.js`, if you create `/modules/something.client.js`, miso will automatically use that on the client.
 * Another option is to use `miso.util` - you can use `miso.util.isServer()` to test if you're on the server or not, though it is better practice to use the ".client" method mentioned above - only use `isServer` if you absolutely have no other option.
 
+## First page load
+
+When a new user enters your site via a URL, and miso loads the first page, a number of things happen:
+
+* The server generates the page, including any data the user might have access to. This is for SEO purposes, and to support older browsers such as IE8 (which doesn't support history pushstate via mithril)
+* Once the page has loaded, mithril kicks in and creates a XHR (ajax) request to retreive the data, and setup any events and the virtual DOM, etc.
+
+Now you might be thinking: we don't really need that 2nd request for data - it's already in the page, right? Well, sort of - you see miso does not make any assumptions about the structure of your data, or how you want to use it in your models, so there is no way for us to re-use that data, as it could be any structure.
+Another key feature of miso is the fact that all actions can be bookmarkable - for example the [/users](/users) app - click on a user, and see the url change - we didn't do another server round-trip, but rather just a XHR request that returned the data we required - the UI was completely rendered client side.
+
+So that is the reason the architecture works the way it does, and has that seemingy redundant 2nd request for the data - it is a small price to pay for SEO, backwards compatibility and bookmarkable URLs, as it only ever happens on the first page load.
+
+Of course you could implement caching of the data yourself, if the 2nd request is an issue - after all you might be loading quite a bit of data. One way to do this would be like so (warning: rather contrived example follows):
+
+```javascript
+var m = require('mithril'),
+	miso = require('../modules/miso.util.js'),
+	sugartags = require('mithril.sugartags')(m),
+	db = require('../system/api/flatfiledb/api.server.js')(m);
+
+var edit = module.exports.edit = {
+	models: {
+		hello: function(data){
+			this.who = m.prop(data.who);
+		}
+	},
+	controller: function(params) {
+		var ctrl = this,
+			who = miso.getParam('hello_id', params);
+
+		//	Check if our data is available, if so: use it.
+		if(typeof myPerson !== "undefined") {
+			ctrl.model = new edit.models.hello({who: myPerson});
+		} else {
+		//	If not, load it first.
+			db.find({type: 'user.edit.user'}).then(function(data) {
+				ctrl.model = new edit.models.hello({who: data.result[0].name});
+			});
+		}
+
+		return ctrl;
+	},
+	view: function(ctrl) {
+		with(sugartags) {
+			return [
+				//	Add a client side global variable with our data
+				SCRIPT("var myPerson = '" + ctrl.model.who() + "'"),
+				DIV("G'day " + ctrl.model.who())
+			]
+		}
+	}
+};
+```
+
+So this will only load the data on the server side - as you can see, we need to know the shape of the data to use it, and we are using a global variable here to store the data client side - I don't really recommend this approach, as it seems like a lot of work to save a single XHR request. However I understand you might have unique circumstances where the first data load could be a problem, so at least this is an option you can use to cache the data on first page load.
+
 ## Requiring files
 
 When requiring files, be sure to do so in a static manner so that browserify is able to compile the client side script. Always use:
