@@ -255,13 +255,13 @@ In miso, you include files using the standard nodejs `require` function. When yo
 
 When a new user enters your site via a URL, and miso loads the first page, a number of things happen:
 
-* The server generates the page, including any data the user might have access to. This is for SEO purposes, and to support older browsers such as IE8 (which doesn't support history pushstate via mithril)
+* The server generates the page, including any data the user might have access to. This is mainly for SEO purposes, but also to make the perceptible loading time less.
 * Once the page has loaded, mithril kicks in and creates a XHR (ajax) request to retreive the data, and setup any events and the virtual DOM, etc.
 
 Now you might be thinking: we don't really need that 2nd request for data - it's already in the page, right? Well, sort of - you see miso does not make any assumptions about the structure of your data, or how you want to use it in your models, so there is no way for us to re-use that data, as it could be any structure.
-Another key feature of miso is the fact that all actions can be bookmarkable - for example the [/users](/users) app - click on a user, and see the url change - we didn't do another server round-trip, but rather just a XHR request that returned the data we required - the UI was completely rendered client side.
+Another key feature of miso is the fact that all actions can be bookmarkable - for example the [/users](/users) app - click on a user, and see the url change - we didn't do another server round-trip, but rather just a XHR request that returned the data we required - the UI was completely rendered client side - so it's really on that first time we load the page that you end up loading the data twice.
 
-So that is the reason the architecture works the way it does, and has that seemingy redundant 2nd request for the data - it is a small price to pay for SEO, backwards compatibility and bookmarkable URLs, as it only ever happens on the first page load.
+So that is the reason the architecture works the way it does, and has that seemingly redundant 2nd request for the data - it is a small price to pay for SEO, and perceptibly quick loading pages and as mentioned, it only ever happens on the first page load.
 
 Of course you could implement caching of the data yourself, if the 2nd request is an issue - after all you might be loading quite a bit of data. One way to do this would be like so (warning: rather contrived example follows):
 
