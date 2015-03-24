@@ -255,7 +255,7 @@ In miso, you include files using the standard nodejs `require` function. When yo
 
 When a new user enters your site via a URL, and miso loads the first page, a number of things happen:
 
-* The server generates the page, including any data the user might have access to. This is mainly for SEO purposes, but also to make the perceptible loading time less.
+* The server generates the page, including any data the user might have access to. This is mainly for SEO purposes, but also to make the perceptible loading time less, plus provide beautiful urls out of the box. 
 * Once the page has loaded, mithril kicks in and creates a XHR (ajax) request to retreive the data, and setup any events and the virtual DOM, etc.
 
 Now you might be thinking: we don't really need that 2nd request for data - it's already in the page, right? Well, sort of - you see miso does not make any assumptions about the structure of your data, or how you want to use it in your models, so there is no way for us to re-use that data, as it could be any structure.
