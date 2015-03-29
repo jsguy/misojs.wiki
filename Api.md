@@ -29,7 +29,7 @@ var db = require('../../../system/api/flatfiledb/flatfiledb.api.js');
 
 module.exports = function(m){
 	var ad = db(m);
-	ad.hello = function(cb, err, args){
+	ad.hello = function(cb, err, args, req){
 		cb("world");
 	};
 	return ad;
@@ -55,6 +55,21 @@ db.hello({}).then(function(data){
 // do something with data.result
 });
 ```
+
+The arguments to each api endpoint must be the same, ie:
+
+```javascript
+function(cb, err, args, req)
+```
+
+Where:
+
+|Argument|Purpose|
+|--------|-------|
+|cb|A callback you must call when you are done - any data you return will be available on `data.result` in the response|
+|err|A callback you must call if an unrecoverable error occurred, eg: "database connection timeout". Do not use for things like "no data found"|
+|args|A set of arguments passed in to the api method|
+|req|The request object from the request|
 
 The complete mvc example looks like so:
 
@@ -120,7 +135,7 @@ var request = require('request'),
 
 module.exports = function(utils){
 	return {
-		photos: function(cb, err, args){
+		photos: function(cb, err, args, req){
 			args = args || {};
 			var url = "http://api.flickr.com/services/feeds/photos_public.gne?format=json";
 			//	Add parameters
