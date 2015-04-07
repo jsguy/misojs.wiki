@@ -23,11 +23,11 @@ For example, in `/cfg/server.json`, you can set:
 
 Where:
 
-* _enabled_ will enable our authentication behaviour
-* _all_ will set the default behaviour of authentication for all actions, default is "false", ie: no authentication required
-* _secret_ is the secret value that is set on the session
-* _loginUrlPattern_ is a URL pattern where we will substitute "[ORIGINALURL]" for the originally requested URL.
-* _middleware_ is the authentication middleware to use, default is "../system/auth_middle"
+* __enabled__ will enable our authentication behaviour
+* __all__ will set the default behaviour of authentication for all actions, default is "false", ie: no authentication required
+* __secret__ is the secret value that is set on the session
+* __loginUrlPattern__ is a URL pattern where we will substitute "[ORIGINALURL]" for the originally requested URL.
+* __middleware__ is the authentication middleware to use, default is "../system/auth_middle"
 
 Now, if you want a particular action to be authenticated, you can override the default (all) value in each of your actions, for example to need authentication on the `index` action of your todos app, set:
 
