@@ -4,7 +4,7 @@ In order to debug a miso app, (or any isomorphic JavaScript app for that matter)
 
 In this example we're going to debug the example `todos` app, so be sure you know how it works, and you know how to install it - if you don't know how, please read the [todos app tutorial](https://github.com/jsguy/misojs/wiki/Creating-a-todo-app) first.
 <blockquote>
-One thing to keep in mind is how miso works: it is isomorphic which means that the code we have is able to run both server and client side. Of course it doesn't always run on both sides of the tubes, so here is a handy little table to explain what typically runs where and when, for the todos example:
+One thing to keep in mind is how miso works: it is isomorphic which means that the code we have is able to run both server and client side. Of course it doesn't always run on both sides, so here is a handy little table to explain what typically runs where and when, for the todos example:
 </blockquote>
 
 |File|action|Server|Client|
