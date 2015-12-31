@@ -16,7 +16,7 @@ By default we assume the environment to be "development".
 * **authentication:secret** - secret key to identify that a session is authenticated
 * **authentication:loginUrlPattern** - URL to redirect to for login, optionally use a pattern for redirect URL, default is "/login?url=[ORIGINALURL]"
 * **authentication:middleware** - what middleware to use for authenticating - default is "../system/auth_middle", be sure to follow the same pattern
-* **routeMiddleware** - optional middleware for routing, default is "../system/default_middle", this can be a list of routes used in a "fliter" like fashion
+* **routeMiddleware** - optional middleware for routing, default is "../system/default_middle", this can be a list of routes used in a "filter" like fashion
 * **layout** - what layout to use, default is "../mvc/layout_miso.js", this affects login, authentication, etc, so be sure to replicate what you need.
 * **layoutComponents** - a list of components to include with the layout - useful for adding navigation and other dynamic components to the default layout
 * **apiPath** - what path to use for api requests, default is "/api"
