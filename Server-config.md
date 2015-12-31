@@ -5,8 +5,8 @@ You can configure many aspects of miso in the server config. The server config i
 * production: /cfg/server.json - every other config inherits from this
 * development: /cfg/server.development.json
 
-To create another environment, simply create /cfg/server.ENVIRONMENTNAME.json, where ENVIRONMENTNAME is whatever you set NODE_ENV to. 
-By default we assume the environment to be "development".
+To create another environment, simply create /cfg/server.ENVIRONMENTNAME.json, where ENVIRONMENTNAME is whatever you set NODE_ENV to - you also need to setup a command in package.json in the "scripts" object, named the same as your environment. 
+By default we assume the environment to be "development", if NODE_ENV is not set.
 
 ## Options
 * **port** - what port the express server should run on - default is 3001 for production
