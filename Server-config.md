@@ -22,6 +22,7 @@ By default we assume the environment to be "development".
 * **apiPath** - what path to use for api requests, default is "/api"
 * **apiClientPath** - an optional prefix to the API URL requests - default is "", you can use this to point to a specific server for API requests, this is useful for cordova apps or other distributed systems that need to point to non-local APIs
 * **cordova** - if we want to user cordova features, this includes waiting for the deviceready event, which adds a minimum 1 second delay, so only use this when compiling for cordova use, default is false
+* **staticPath** - an optional parameter to set an extra path to static resources, this is useful for creating cordova apps, and linking to resources, such as images included in the app
 * **api** - a list of APIs to compile, you must include each API you want to use here
 * **minify** - if we minify the generated JS source, default is true, disable this for development
 * **sourceMap** - if we create a source map for the generated JS, default is true
