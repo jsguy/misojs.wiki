@@ -15,10 +15,11 @@ The apis in miso do a number of things:
 
 ## How should you use apis
 
-There are numerous scenarios where you might want to use an api:
+There are numerous scenarios where you should use an api:
 
-* For database access (miso comes with a bunch of database apis)
+* For database access (miso comes with a bunch of built-in database apis)
 * For calling 3rd party end-points - using an api will allow you to create caching and setup permissions on the end-point
+* Any other data that needs to be accessed outside of the DOM
  
 ## Extending an existing api
 
@@ -103,6 +104,23 @@ var edit = module.exports.edit = {
 	}
 };
 ```
+
+## A note on data loading
+
+All data requests will block rendering by default, this is a feature of mithril - it ensures that your data is always loaded before you try to use it. So if your controller loads data on startup, the page won't render till your data has loaded, and this behaviour is also built into the mis APIs. Of course you might not need the data for your page to render, (eg: you can have a reasonable default value, load data, and then update your model), so in order to avoid the blocking behaviour, simply use the 2nd parameter for each API call - any arguments in this object will be passed to m.request, eg:
+
+```javascript
+// Load some pictures
+flickr.photos({
+    tags: "Sydney opera house",
+    tagmode: "any"
+}, {
+    background: true,
+    initialValue: []
+}).then(...);
+```
+
+This ensures your page renders with the initial value, and you can then manipulate the returned data, and populate your model, triggering an update in your view automatically.
 
 ## Creating custom apis
 
