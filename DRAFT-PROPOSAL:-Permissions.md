@@ -48,5 +48,35 @@ Allow will grant access to an entity, and will override any `deny` that has been
 
 ## Usage
 
-In order to get access to a permission restricted endpoint, you'll need to create a user that includes a role or set of roles, of which at least one matches the role in the permissions exactly.
-This means either using the sample implementation in `/system/api/authentication`, or implementing your own login method where the server-side session has userRoles set
+In order to get access to a permission restricted endpoint, you'll need to create a user that includes a role or set of roles, of which the name of at least one matches the role in the permissions name exactly.
+This means either using the sample implementation in `/system/api/authentication`, or implementing your own login method where the server-side session has userRoles set.
+
+## How is it implemented
+
+***Note: This is a DRAFT proposal of how it might work***
+
+### APIs
+
+#### Server
+
+The file `system/api/api_endpoint.js` is used by all APIs - it checks the user is authenticated, and has the correct permissions - it will return an error object with:
+
+```javascript
+{"access": "denied"}
+```
+
+If either the user is not authenticated, or does not have enough permissions.
+
+#### Client
+
+
+
+### MVCs
+
+#### Server
+
+The file `system/index.js` will check for authentication and permissions, 
+
+#### Client
+
+The file `system/main.view.js` will generate a method that knows what permissions each action requires, and compare to the user
