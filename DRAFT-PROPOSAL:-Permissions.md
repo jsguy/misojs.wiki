@@ -55,6 +55,11 @@ This means either using the sample implementation in `/system/api/authentication
 
 ***Note: This is a DRAFT proposal of how it might work***
 
+When the user is logged in, a user object is added to the session, and the misoGlobal object, with the associated roles.
+On the server side, the session also contains a secret value that can be used to check that it has been properly authenticated.
+When an endpoint is accessed
+
+
 ### APIs
 
 #### Server
